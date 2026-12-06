@@ -26,8 +26,8 @@
 /glossary/what-is-a-single-source-of-truth-saas/ /playbooks/sales-and-marketing-alignment 301
 /features/activation-retention-dashboard-plg-teams /glossary/what-counts-as-activation-in-plg 301
 /features/activation-retention-dashboard-plg-teams/ /glossary/what-counts-as-activation-in-plg 301
-/playbooks/self-serve-revenue-vs-sales-assisted-crm /glossary/user-level-vs-account-level-analytics 301
-/playbooks/self-serve-revenue-vs-sales-assisted-crm/ /glossary/user-level-vs-account-level-analytics 301
+/playbooks/self-serve-revenue-vs-sales-assisted-crm /features/user-level-vs-account-level-analytics 301
+/playbooks/self-serve-revenue-vs-sales-assisted-crm/ /features/user-level-vs-account-level-analytics 301
 /playbooks/signup-volume-vs-pql-quality /playbooks/funnel-optimization-growth-gap 301
 /playbooks/signup-volume-vs-pql-quality/ /playbooks/funnel-optimization-growth-gap 301
 /features/pipeline-planning-by-channel /features/pipeline-coverage-ratio 301
@@ -36,3 +36,5 @@
 /playbooks/tracking-feature-adoption-plg-teams/ /playbooks/feature-adoption-rate 301
 /playbooks/tracking-expansion-revenue-signals-plg /playbooks/customer-health-score 301
 /playbooks/tracking-expansion-revenue-signals-plg/ /playbooks/customer-health-score 301
+/glossary/user-level-vs-account-level-analytics /features/user-level-vs-account-level-analytics 301
+/glossary/user-level-vs-account-level-analytics/ /features/user-level-vs-account-level-analytics 301

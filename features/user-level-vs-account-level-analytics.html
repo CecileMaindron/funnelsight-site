@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account-level and user-level analytics, in your reports and your CRM</title>
+<meta name="description" content="Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.">
+<link rel="canonical" href="https://funnelsight.dev/features/user-level-vs-account-level-analytics">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Funnelsight">
+<meta property="og:title" content="Account-level and user-level analytics, in your reports and your CRM">
+<meta property="og:description" content="Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.">
+<meta property="og:url" content="https://funnelsight.dev/features/user-level-vs-account-level-analytics">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Account-level and user-level analytics, in your reports and your CRM">
+<meta name="twitter:description" content="Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.">
+<link rel="stylesheet" href="/styles.css?v=2026-12-02">
+<style>.acct-list thead th{white-space:nowrap}.acct-list tbody th{width:22%;white-space:normal}.acct-list td:nth-of-type(1){width:32%}.acct-list td:nth-of-type(2){width:18%}.acct-risk{color:#9B2F45;background:#FBEDEF}.crm-obj{display:block;font-size:12px;font-weight:400;color:var(--muted)}.crm-card .crm-tabs{margin:0;padding:0 18px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;border-bottom:1px solid #E3E6EC}.crm-tabs span{padding:8px 0;color:var(--muted)}.crm-tabs .crm-tab-on{color:#14161F;font-weight:600;border-bottom:2px solid #372F72}.crm-card .crm-filters{margin:0;padding:10px 18px;display:flex;gap:8px}.crm-select{font-size:13px;border:1px solid #D5D9E1;border-radius:6px;padding:3px 10px}.crm-select::after{content:" \25BE";color:var(--muted)}.crm-feed td,.crm-feed th{vertical-align:top}.crm-date{white-space:nowrap;color:var(--muted)}.crm-feed tbody th{font-weight:400;white-space:normal}.crm-title{display:block;font-size:13px;color:var(--muted)}.crm-status{font-size:13.5px;white-space:nowrap}.crm-type{display:inline-block;font-size:12px;color:var(--muted);border:1px solid #E3E6EC;border-radius:99px;padding:0 8px;margin-left:4px}.crm-card .crm-related{margin:0;padding:8px 18px 10px;font-size:14px;color:var(--muted)}.crm-link{color:#372F72;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.crm-contacts tbody th{font-weight:500;white-space:normal;width:40%}.acct-list .acct-stage{margin-left:0;display:inline-block}.acct-sub{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}@media(max-width:640px){.acct-list thead{display:none}.acct-list,.acct-list tbody,.acct-list tr,.acct-list th,.acct-list td{display:block;width:auto}.acct-list tr{padding:10px 8px;border-top:1px solid #EEF0F4}.acct-list tbody th,.acct-list td{border:0;padding:2px 0}.acct-list tbody th{font-weight:600;white-space:normal;width:auto}.acct-list td:nth-of-type(n){width:auto}.crm-feed thead{display:none}.crm-feed,.crm-feed tbody,.crm-feed tr,.crm-feed td,.crm-feed th{display:block;width:auto}.crm-feed tr{padding:10px 8px;border-top:1px solid #EEF0F4}.crm-card .crm-feed td,.crm-card .crm-feed th{border:0;padding:1px 0;width:auto}.crm-card .crm-feed tbody th .crm-title{display:inline;margin-left:6px}.crm-card .crm-feed .crm-date{font-size:13px}.acct-list td::before{content:attr(data-label) ": ";color:var(--muted);font-size:12px}}</style>
+<script src="/assets/site.js?v=2026-11-16" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Account-level and user-level analytics, in your reports and your CRM",
+  "description": "Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.",
+  "datePublished": "2026-09-25",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Organization",
+    "name": "Funnelsight",
+    "url": "https://funnelsight.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Funnelsight",
+    "url": "https://funnelsight.dev/"
+  },
+  "mainEntityOfPage": "https://funnelsight.dev/features/user-level-vs-account-level-analytics"
+}
+</script>
+</head>
+<body>
+
+
+<div class="consent-banner" id="consent-banner">
+  <div class="wrap">
+    <p>We use Google Analytics to see which pages are useful. No ads, no data shared beyond this account. This is a demo site for a fictional company: no real visitor data is collected beyond this test.</p>
+    <div class="consent-actions">
+      <button id="consent-accept">Accept</button>
+      <button id="consent-decline">Decline</button>
+    </div>
+  </div>
+</div>
+<nav class="nav">
+  <div class="wrap">
+    <a href="/" class="logo">funnel<span>sight</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">Menu</label>
+    <ul class="nav-links">
+      <li class="nav-dropdown is-current">
+        <button type="button" class="nav-dropdown-label">Product</button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="/product">Overview</a></li>
+          <li><a href="/features/pipeline-coverage-ratio">Pipeline planning</a></li>
+          <li><a href="/features/user-level-vs-account-level-analytics" aria-current="page">Account-level analytics</a></li>
+        </ul>
+      </li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-dropdown-label">Solutions</button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="/solutions/marketing">For Marketing</a></li>
+          <li><a href="/solutions/growth">For Growth</a></li>
+          <li><a href="/solutions/sales">For Sales</a></li>
+          <li><a href="/solutions/customer-success">For Customer Success</a></li>
+        </ul>
+      </li>
+      <li><a href="/resources">Resources</a></li>
+    </ul>
+    <a href="/trial" class="nav-cta">Start free trial</a>
+  </div>
+</nav>
+
+<div class="demo-banner">
+  <strong>Funnelsight is a fictional company.</strong> This site was built as a training project and does not offer a real product.
+</div>
+
+<nav class="product-subnav" aria-label="Product">
+  <div class="wrap">
+    <a href="/product">Overview</a>
+    <a href="/features/pipeline-coverage-ratio">Pipeline planning</a>
+    <a href="/features/user-level-vs-account-level-analytics" aria-current="page">Account-level analytics</a>
+  </div>
+</nav>
+
+<article class="article wrap">
+  <h1>Account-level and user-level analytics, in your reports and your CRM</h1>
+  <p class="article-meta">Updated <time datetime="2026-12-06">December 6, 2026</time></p>
+  <p class="lede-intro">Funnelsight shows activity by account and by user from the same data, in your reports and in your CRM. The account tells you whether something is happening in a company. The user tells you who is behind it.</p>
+
+  <figure class="ui-card acct-card" aria-labelledby="acct-title">
+    <div class="ui-card-head"><span class="source-card-title" id="acct-title">Accounts to look at this week</span> <span class="tag-illustrative">Illustrative data</span></div>
+    <table class="acct-table acct-list">
+      <caption class="visually-hidden">Three accounts with their size or revenue, their activity, what the activity suggests and the person to contact (illustrative data)</caption>
+      <thead><tr><th scope="col">Account</th><th scope="col">Activity</th><th scope="col">What it suggests</th><th scope="col">Who to contact</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Halden Group<span class="acct-sub">1,200 employees, no contract</span></th><td data-label="Activity">4 people from the finance team active this month, 1 trial, 3 visits to the pricing page</td><td data-label="What it suggests"><span class="acct-stage">Project in progress</span></td><td data-label="Who to contact">The finance manager who started the trial</td></tr>
+        <tr><th scope="row">Norland<span class="acct-sub">2,000 employees, no contract</span></th><td data-label="Activity">1 engineering manager, trial started on Monday, 12 sessions since</td><td data-label="What it suggests"><span class="acct-stage">One person's interest</span></td><td data-label="Who to contact">The engineering manager</td></tr>
+        <tr><th scope="row">Brightmoor<span class="acct-sub">Customer, $18k a year, renews in March</span></th><td data-label="Activity">6 of 25 seats active, down from 19 in September</td><td data-label="What it suggests"><span class="acct-stage acct-risk">Churn risk</span></td><td data-label="Who to contact">The team lead who stopped logging in</td></tr>
+      </tbody>
+    </table>
+    <p class="ui-note jt-foot">Each row rolls up product usage, CRM and billing data for one company. Who to contact goes back down to the person.</p>
+  </figure>
+
+  <h2>How account-level and user-level views work in Funnelsight</h2>
+  <p>Funnelsight joins product usage from your analytics tool with your campaigns, the CRM and billing, and matches each person to the company they belong to. Each view then shows up where the team already works.</p>
+  <ul>
+    <li><strong>In reports:</strong> one row per account, with the people behind it one click away. Filter by segment, team or source.</li>
+    <li><strong>On the CRM contact:</strong> the person's role, including on open opportunities, the campaigns they joined, their trial and what they did in the product.</li>
+    <li><strong>On the CRM account:</strong> a Funnelsight tab next to the usual ones, with the notable actions of everyone in the company by date, their job title and status, filtered by type or motion. The active trials sit in their own list, with start and end dates. Expansion and churn-risk signals are written there every day.</li>
+    <li><strong>On partner accounts:</strong> the trials started by the partner's own staff, and the trials from the customers they referred.</li>
+  </ul>
+  <p>With trial dates on the account, the account owner sees which trials end soon and can offer an extension before the team loses access.</p>
+  <figure class="ui-card crm-card" aria-labelledby="crm-title">
+    <div class="ui-card-head"><span class="source-card-title" id="crm-title"><span class="crm-obj">Account</span> Halden Group</span> <span class="tag-illustrative">Illustrative data</span></div>
+    <p class="crm-tabs"><span>Details</span><span>Contacts (5)</span><span>Opportunities (0)</span><span>Trials (1)</span><span class="crm-tab-on">Funnelsight activity</span></p>
+    <p class="crm-filters"><span class="crm-select">Type: All</span><span class="crm-select">Motion: All</span></p>
+    <table class="acct-table crm-feed">
+      <caption class="visually-hidden">Notable actions on the account by date, with each person's job title and status (illustrative data, names shortened)</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Person</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+      <tbody>
+        <tr><td class="crm-date">Dec 5</td><th scope="row"><span class="crm-link">Julia M.</span><span class="crm-title">Finance manager</span></th><td class="crm-status">Working</td><td>9 sessions in the trial this week <span class="crm-type">Trial</span></td></tr>
+        <tr><td class="crm-date">Dec 4</td><th scope="row"><span class="crm-link">Tom R.</span><span class="crm-title">FP&amp;A analyst</span></th><td class="crm-status">New</td><td>Visited the pricing page 3 times <span class="crm-type">Website</span></td></tr>
+        <tr><td class="crm-date">Dec 2</td><th scope="row"><span class="crm-link">Sara K.</span><span class="crm-title">Financial controller</span></th><td class="crm-status">Contacted Nov 18</td><td>Joined the webinar <span class="crm-type">Campaign</span></td></tr>
+        <tr><td class="crm-date">Nov 28</td><th scope="row"><span class="crm-link">Ben A.</span><span class="crm-title">Treasury analyst</span></th><td class="crm-status">New</td><td>Joined the trial, invited by Julia M. <span class="crm-type">Trial</span></td></tr>
+        <tr><td class="crm-date">Nov 24</td><th scope="row"><span class="crm-link">Julia M.</span><span class="crm-title">Finance manager</span></th><td class="crm-status">Working</td><td>Started a trial <span class="crm-type">Trial</span></td></tr>
+        <tr><td class="crm-date">Nov 19</td><th scope="row"><span class="crm-link">Tom R.</span><span class="crm-title">FP&amp;A analyst</span></th><td class="crm-status">New</td><td>Downloaded the guide <span class="crm-type">Campaign</span></td></tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <h2>Account-level or user-level data: what each view adds</h2>
+  <p>Activity starts to look like a project when it spreads: more people from the same company, a second team, a return to the pricing page. Scored one by one, none of them may reach the threshold for sales. <a href="/case-studies/moving-upmarket-enterprise-pipeline">A team that started selling to enterprise</a> found 35 target companies with three or more people trying the product, none of them seen by sales.</p>
+  <p>The same activity also reads differently from one company to another. An engineering manager who starts a trial in a company of 50 may be the person who buys. In a company of 2,000, they may be testing the product for their own team, with the budget and the buying process somewhere else. The intent can be the same, but the path to a contract changes.</p>
+  <p>User-level data keeps what the account total hides: who is actually engaged. A CTO who downloads a white paper looks like the obvious contact, but the IT manager who has tested the product all week is the one to reach now. With both views on the same data, you don't have to pick one before you know what you're looking for.</p>
+
+  <h2>Set account-level thresholds by segment</h2>
+  <p>Four active users is a strong signal in a company of twenty, and barely visible in a group of 1,200. Counting by team helps: Halden Group stands out because the four people work in finance. Benchmarks give a first threshold. After a few months, compare each account with accounts of the same size and segment in your own data, and with those that went on to buy. In Funnelsight, each segment has its own threshold, set as a share of the company's size or seats.</p>
+  <p>The rule itself can change with the segment:</p>
+  <ul>
+    <li><strong>Named or strategic accounts:</strong> any activity goes to the account owner, with no threshold.</li>
+    <li><strong>Mid-market accounts:</strong> a threshold on the share of active users or teams, set from past accounts of the same size.</li>
+    <li><strong>Very small businesses:</strong> nothing goes to sales except hand-raisers, such as a demo request or a question about pricing.</li>
+  </ul>
+
+  <h2>How Funnelsight matches users to accounts</h2>
+  <p>Matching starts with the email domain, then fills the gaps with enrichment and the CRM's parent accounts. What it can't match goes to a list to review, so a company isn't split into fragments or missing people.</p>
+  <p>A grouped signal still needs context. When one department uses the product, the CRM account still covers the whole group. A partner may start a trial to test the product for a client, and an existing customer may sign up its staff for trials to train them. Each looks like new interest, and each calls for a different conversation.</p>
+
+  <div class="article-cta">
+    <p>See every account and the people behind it, in your reports and your CRM.</p>
+    <a href="/trial" class="btn-primary accent">Start free trial</a>
+  </div>
+
+  <div class="article-faq">
+    <details>
+      <summary>What's the difference between account-level analytics and product analytics?</summary>
+      <p>Product analytics tools group product events by account to show how a company adopts the product. To decide who sales should call, you also need the CRM and billing: the role of each person, the size and segment of the account, the open opportunity and what the company pays. Without them, a busy account and one ready to buy look the same.</p>
+    </details>
+    <details>
+      <summary>How do you build an account-level report?</summary>
+      <p>Start by matching every lead and product user to the company they belong to, by email domain first, then through enrichment and the CRM's parent accounts. Then choose what to count for each account, such as the people and teams active this month, the funnel stage reached and product usage, and read it against the company's size.</p>
+    </details>
+    <details>
+      <summary>Can sales see account-level activity in the CRM?</summary>
+      <p>Yes. Funnelsight writes to the CRM every day: on the contact, the campaigns, trial and product activity of each person; on the account, a tab with everyone's notable actions by date, and the active trials with their dates. Reps don't need to open another tool.</p>
+    </details>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What's the difference between account-level analytics and product analytics?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Product analytics tools group product events by account to show how a company adopts the product. To decide who sales should call, you also need the CRM and billing: the role of each person, the size and segment of the account, the open opportunity and what the company pays. Without them, a busy account and one ready to buy look the same."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you build an account-level report?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start by matching every lead and product user to the company they belong to, by email domain first, then through enrichment and the CRM's parent accounts. Then choose what to count for each account, such as the people and teams active this month, the funnel stage reached and product usage, and read it against the company's size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can sales see account-level activity in the CRM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Funnelsight writes to the CRM every day: on the contact, the campaigns, trial and product activity of each person; on the account, a tab with everyone's notable actions by date, and the active trials with their dates. Reps don't need to open another tool."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <section class="read-next" aria-label="Read next">
+    <a class="read-next-card" href="/solutions/sales">
+      <span class="read-next-label">Read next</span>
+      <span class="read-next-title">Give sales leads and signals they'll follow up</span>
+      <span class="read-next-desc">How marketing can put account activity in front of reps, in the CRM they already use, and show which signals turn into opportunities.</span>
+    </a>
+  </section>
+
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-brand">
+      <span>Funnelsight, Nantes, France</span>
+      <span>© 2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="/about">About the author</a>
+      <span class="footer-credit">Built by Cécile Maindron:
+        <a href="https://www.linkedin.com/in/cmaindron/" target="_blank" rel="me noopener" aria-label="Cécile Maindron on LinkedIn">LinkedIn</a> ·
+        <a href="https://github.com/CecileMaindron" target="_blank" rel="me noopener" aria-label="Cécile Maindron on GitHub">GitHub</a> ·
+        <a href="https://medium.com/@cmaindron" target="_blank" rel="me noopener" aria-label="Cécile Maindron on Medium">Medium</a>
+      </span>
+      <button type="button" class="footer-consent" id="consent-reopen">Cookie settings</button>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
