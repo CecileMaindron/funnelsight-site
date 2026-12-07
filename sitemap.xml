@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://funnelsight.dev/glossary/what-counts-as-activation-in-plg</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://funnelsight.dev/features/pipeline-coverage-ratio</loc>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://funnelsight.dev/glossary/what-is-a-product-qualified-lead-pql</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://funnelsight.dev/playbooks/feature-adoption-rate</loc>
@@ -77,8 +77,12 @@
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
+    <loc>https://funnelsight.dev/playbooks/trial-users-who-dont-convert</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://funnelsight.dev/playbooks/time-to-value-tracking</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://funnelsight.dev/features/user-level-vs-account-level-analytics</loc>
