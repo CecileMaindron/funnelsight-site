@@ -24,7 +24,7 @@
   "headline": "Feature adoption rate: how to calculate it, and what it means for revenue",
   "description": "How to calculate feature adoption rate, read the feature adoption funnel from first try to repeat use, and use it for renewals and the roadmap.",
   "datePublished": "2026-09-23",
-  "dateModified": "2026-11-18",
+  "dateModified": "2026-12-07",
   "author": {
     "@type": "Person",
     "name": "Cécile Maindron",
@@ -90,7 +90,7 @@
 
 <article class="article wrap">
   <h1>Feature adoption rate: how to calculate it, and what it means for revenue</h1>
-  <p class="article-meta">By <a href="/about" rel="author">Cécile Maindron</a> · Updated <time datetime="2026-11-18">November 18, 2026</time></p>
+  <p class="article-meta">By <a href="/about" rel="author">Cécile Maindron</a> · Updated <time datetime="2026-12-07">December 7, 2026</time></p>
   <p class="lede-intro">Feature adoption rate is the share of users, or accounts, who use a given feature over a period. It answers two questions: which features customers actually use, and which ones made them buy or stay.</p>
   <p>The usual report ranks features by the share of all users who touched them. It's the easiest number to pull, and it misleads in two ways. A paid add-on looks like a failure because most customers never bought it, and the feature everyone opens isn't always the one people pay for.</p>
 
@@ -102,16 +102,17 @@
   <p>Replace accounts with users for a user-level rate. Track both if you can: the account rate says how many customers rely on the feature, the user rate how far it has spread inside them.</p>
   <p>Before you calculate it, decide three things.</p>
   <ul>
-    <li><strong>Which accounts to count.</strong> Count only the accounts that have access to the feature: those whose plan includes it, or that bought the add-on. If you count every account, a shift between plans will look like a change in adoption.</li>
+    <li><strong>Which accounts to count.</strong> Count only the eligible accounts, those that have access to the feature: those whose plan includes it, or that bought the add-on. If you count every account, a shift between plans will look like a change in adoption.</li>
     <li><strong>What counts as use.</strong> Opening a feature once means someone tried it. Whether they adopted it depends on how often the feature is meant to be used. A monthly report used every month is adopted. A daily dashboard opened once is not. Track tried and adopted separately.</li>
     <li><strong>Who to exclude.</strong> Remove your own team and your test accounts. They are often the heaviest users of a new feature.</li>
   </ul>
   <p>Say 40 of your 1,600 customers bought a reporting add-on, and 22 of them use it every month. Against all customers, adoption is 1.4%. Against the accounts that bought it, adoption is 55%. That's the figure to track, and it raises a second question: 18 accounts pay for something they don't use, and each one is a renewal at risk.</p>
-  <p>The adoption rate tells you how widely a feature is used, not how much. For that, look at depth: how often each account uses the feature, and how many users in the account use it.</p>
+  <p>The adoption rate tells you how widely a feature is used, its breadth, not how much. For that, look at depth: how often each account uses the feature, and how many users in the account use it. Depth is close to what's also called feature engagement: what happens once a feature is adopted.</p>
 
   <h2>The feature adoption funnel</h2>
-  <p>A single adoption rate doesn't show at which step accounts stop using a feature. Among the accounts that have access, count how many tried it, how many adopted it (they use it as often as it's meant to be used), and how many still use it three months later. Also track how long accounts take to adopt it.</p>
+  <p>A single adoption rate doesn't show at which step accounts stop using a feature. Among the eligible accounts, count how many tried it, how many adopted it (they use it as often as it's meant to be used), and how many still use it three months later, which is feature retention. Also track how long accounts take to adopt it.</p>
   <p>The step where accounts stop tells you what to fix. If accounts never try the feature, they probably haven't found it, so look at onboarding and in-product prompts. If they try it and stop, it didn't do enough for them, so look at what it delivers and how easy it is to use. If they stop after a few months, they needed it once, or found another way to get the job done.</p>
+  <p>These steps are also known as activated, used and used again, sometimes with a first one, exposed, for the accounts that saw the feature in an announcement or a tooltip. Whatever the names, keep the definition of use set above.</p>
 
   <figure class="ui-card af-card" id="af-demo" aria-labelledby="af-title">
     <p class="demo-hint" id="af-hint" hidden>Try it: switch features to compare the step where accounts stop.</p>
@@ -207,10 +208,8 @@
   <p>In the last three stages, the question is whether customers use what they bought. A paid module nobody uses is an early sign that the renewal is at risk. Customers who use features from a higher plan, during a preview for example, show where an upgrade conversation can start. It's one of several <a href="/playbooks/customer-health-score">expansion signals</a>, and the one feature adoption measures directly.</p>
 
   <h2>Which feature requests are worth building?</h2>
-  <p>Requests reach the product team through sales, support, customer success and surveys. Counting them favours the customers who speak loudest. Following the biggest customer favours a single contract. Neither says how many accounts would use the result.</p>
-  <p>Weigh each request by the accounts behind it: how many there are, how much revenue they represent, and whether similar accounts that never asked would use it too. Before writing a spec, ask what the customer is trying to get done. As <a href="https://businessofsoftware.org/talks/customers-are-not-the-source-of-innovation/" target="_blank" rel="noopener">Marty Cagan argues</a>, customers are a better source of problems than of solutions. A request for a spreadsheet export often points to a report that's missing.</p>
-  <p>Adoption then checks the decision. A few weeks after release, do the accounts that asked for the feature use it? Tracked from one release to the next, that rate shows how much a request is worth in your product. If requested features are rarely adopted, requests describe problems well and solutions badly, and the team should dig further before building.</p>
-  <p>The same data helps decide what to stop. <a href="https://www.intercom.com/blog/before-you-plan-your-product-roadmap" target="_blank" rel="noopener">Intercom's feature audit</a> plots each feature by how many customers use it and how often. A feature few customers use, and rarely, can be improved, brought to the customers who need it, or retired. Each one kept adds maintenance, support and onboarding work.</p>
+  <p>Requests reach the product team through sales, support, customer success and surveys. Counting them favours the customers who speak loudest. Weigh each request by the accounts behind it: how many there are, how much revenue they represent, and whether similar accounts that never asked would use it too.</p>
+  <p>Adoption then checks the decision. A few weeks after release, do the accounts that asked for the feature use it? The same data shows what to stop: a feature few accounts use, and rarely, can be improved, brought to the accounts that need it, or retired. Each one kept adds maintenance, support and onboarding work.</p>
 
   <h2>What a useful feature adoption report shows</h2>
   <p>Each of these decisions needs usage read next to something a product analytics tool doesn't hold.</p>
@@ -266,7 +265,7 @@
     <a class="read-next-card" href="/glossary/what-counts-as-activation-in-plg">
       <span class="read-next-label">Read next</span>
       <span class="read-next-title">What is user activation, and what's a good activation rate in SaaS?</span>
-      <span class="read-next-desc">How to calculate the activation rate, what a good rate is, and how to pick an event that predicts conversion.</span>
+      <span class="read-next-desc">How to calculate the activation rate, what a good rate is, and how to pick an activation metric that predicts trial-to-paid conversion.</span>
     </a>
   </section>
 </article>
