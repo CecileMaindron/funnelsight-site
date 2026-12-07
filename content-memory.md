@@ -11,6 +11,8 @@ Format: `slug | title (<title> tag) | page_type | target_audience | keywords | s
 - `←` lists the pages that link to this page. `(missing return link opportunity)` means that page links here, but this page doesn't link back. It is information, not a task: a link should move the reader forward (definition, then method, then product). Add a return link only if it answers a question the reader has at that point, never just to close the loop.
 - Global navigation, breadcrumb and footer links are not listed, except where noted.
 
+Resource cards on /resources carry `data-type` (case, playbook, feature, glossary) and `data-topics` (one or two of: acq, trial, sales, ret) so the page can filter them by type and funnel stage. The n8n card template doesn't add these attributes yet: add them by hand to any card it inserts, until the template is updated (to review when the flow is next tested).
+
 Possible values for `hierarchical_position`:
 - `pillar`: core page, captures the generic/brand intent
 - `hub`: distribution page toward specialized content (lists, organizes, doesn't target a specific keyword)
