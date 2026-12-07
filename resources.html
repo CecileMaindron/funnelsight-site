@@ -17,6 +17,37 @@
 <meta name="twitter:description" content="Guides on the full B2B growth funnel, from acquisition to expansion, for PLG and PLS teams, from the Funnelsight team.">
 <link rel="stylesheet" href="/styles.css?v=2026-12-02">
 <script src="/assets/site.js?v=2026-11-16" defer></script>
+<style>
+.res-tools { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 32px; display: grid; gap: 14px; }
+.res-search input { width: 100%; font: inherit; font-size: 15px; padding: 10px 14px 10px 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235F6475' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 13px center; }
+.res-search input:focus { outline: 2px solid var(--indigo); outline-offset: 1px; background-color: var(--white); }
+.res-chips, .res-types { display: flex; flex-wrap: wrap; gap: 8px; }
+.res-chips button, .res-types button { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+.res-types button { font-size: 13px; padding: 4px 12px; color: var(--muted); }
+.res-chips button:hover, .res-types button:hover { border-color: var(--indigo); }
+.res-chips button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--white); }
+.res-types button[aria-pressed="true"] { border-color: var(--indigo); color: var(--indigo); font-weight: 600; }
+.res-count { font-size: 13px; color: var(--muted); margin: 0; }
+.res-empty { padding: 24px 0; color: var(--muted); }
+.res-empty button { font: inherit; color: var(--indigo); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.resource-group { border: 0; padding: 0 0 8px; }
+.resource-group h2 { font-size: 22px; margin: 8px 0 6px; display: flex; align-items: baseline; gap: 10px; }
+.group-count { font-size: 14px; font-weight: 600; color: var(--muted); }
+.resource-group .resource-group-intro { margin-bottom: 18px; }
+.resource-cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.resource-card { background: var(--white); display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.resource-card:hover { border-color: var(--indigo); box-shadow: 0 6px 18px rgba(20,22,31,.07); transform: translateY(-2px); }
+.resource-card[hidden] { display: none; }
+.resource-card .tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .02em; padding: 2px 10px; border-radius: 999px; margin: 0; background: #ECEAF6; color: var(--indigo); }
+.resource-card .tag-case { background: #FBF1DD; color: #7A5410; }
+.resource-card .tag-feature { background: #E3F1EA; color: #1F5E3E; }
+.resource-card .tag-glossary { background: #EEF0F4; color: #3D4252; }
+.resource-card h3 { font-size: 18px; line-height: 1.3; margin: 0; }
+.resource-card p { font-size: 14.5px; margin: 0; }
+.card-topics { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); }
+.card-topics span::before { content: "\2022"; margin-right: 6px; color: var(--accent); }
+@media (max-width: 640px) { .res-tools { padding: 14px; } .res-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px 2px; scrollbar-width: none; } .res-chips button { flex: none; } }
+</style>
 </head>
 <body>
 
@@ -69,153 +100,169 @@
 </header>
 
 <section class="resources-list wrap">
-  <nav class="resource-jump" aria-label="Sections">
-    <a href="#case-studies">Case studies</a>
-    <a href="#playbooks">Playbooks</a>
-    <a href="#features">Features</a>
-    <a href="#glossary">Glossary</a>
-  </nav>
-  <script>
-  // A jump link opens its section first, so a closed section (Glossary) is shown, not skipped
-  document.querySelectorAll('.resource-jump a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var section = document.getElementById(link.getAttribute('href').slice(1));
-      if (section && section.tagName === 'DETAILS') section.open = true;
-    });
-  });
-  </script>
+  <div class="res-tools" id="res-tools" hidden>
+    <label class="res-search"><span class="visually-hidden">Search resources</span><input type="search" id="res-q" placeholder="Search, e.g. churn, PQL, pipeline" autocomplete="off"></label>
+    <div class="res-chips" role="group" aria-label="Filter by funnel stage">
+      <button type="button" data-topic="" aria-pressed="true">All stages</button><button type="button" data-topic="acq" aria-pressed="false">Acquisition &amp; budget</button><button type="button" data-topic="trial" aria-pressed="false">Trial &amp; activation</button><button type="button" data-topic="sales" aria-pressed="false">Sales &amp; pipeline</button><button type="button" data-topic="ret" aria-pressed="false">Retention &amp; expansion</button>
+    </div>
+    <div class="res-types" role="group" aria-label="Filter by type">
+      <button type="button" data-type="" aria-pressed="true">All</button><button type="button" data-type="case" aria-pressed="false">Case studies</button><button type="button" data-type="playbook" aria-pressed="false">Playbooks</button><button type="button" data-type="feature" aria-pressed="false">Features</button><button type="button" data-type="glossary" aria-pressed="false">Glossary</button>
+    </div>
+    <p class="res-count" id="res-count" aria-live="polite"></p>
+  </div>
+  <p class="res-empty" id="res-empty" hidden>No resource matches these filters. <button type="button" id="res-clear">Clear filters</button></p>
 
-  <details class="resource-group" id="case-studies" open>
-    <summary><h2>Case studies</h2></summary>
+  <section class="resource-group" id="case-studies" data-group="case-studies">
+    <h2>Case studies <span class="group-count"></span></h2>
     <p class="resource-group-intro">Illustrative examples built around fictional companies.</p>
     <div class="resource-cards">
-      <a class="resource-card" href="/case-studies/cutting-marketing-budget-without-emptying-pipeline">
-        <span class="tag">Case study</span>
+      <a class="resource-card" data-type="case" data-topics="acq sales" href="/case-studies/cutting-marketing-budget-without-emptying-pipeline">
+        <span class="tag tag-case">Case study</span>
         <h3>Cutting the marketing budget without hurting future pipeline</h3>
         <p>Illustrative example: a 20% cut mid-year, decided on each channel's pipeline and win rate rather than its cost per lead.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span><span>Sales &amp; pipeline</span></span>
       </a>
-      <a class="resource-card" href="/case-studies/moving-upmarket-enterprise-pipeline">
-        <span class="tag">Case study</span>
+      <a class="resource-card" data-type="case" data-topics="sales" href="/case-studies/moving-upmarket-enterprise-pipeline">
+        <span class="tag tag-case">Case study</span>
         <h3>Why the pipeline stalls when you start selling to enterprise</h3>
         <p>Illustrative example: reading a new audience stage by stage before choosing a fix.</p>
+        <span class="card-topics"><span>Sales &amp; pipeline</span></span>
       </a>
-      <a class="resource-card" href="/case-studies/most-used-feature-vs-retention">
-        <span class="tag">Case study</span>
+      <a class="resource-card" data-type="case" data-topics="trial ret" href="/case-studies/most-used-feature-vs-retention">
+        <span class="tag tag-case">Case study</span>
         <h3>Which features bring trials, and which keep customers</h3>
         <p>Illustrative example: grouping trials by the feature that brought them in, and following each group to revenue.</p>
+        <span class="card-topics"><span>Trial &amp; activation</span><span>Retention &amp; expansion</span></span>
       </a>
-      <a class="resource-card" href="/case-studies/self-serve-customers-sales-leads">
-        <span class="tag">Case study</span>
+      <a class="resource-card" data-type="case" data-topics="sales ret" href="/case-studies/self-serve-customers-sales-leads">
+        <span class="tag tag-case">Case study</span>
         <h3>When self-serve customers become your best sales leads</h3>
         <p>Illustrative example: a sales-led SaaS adds self-serve plans and finds its best sales leads among customers on the top plans.</p>
+        <span class="card-topics"><span>Sales &amp; pipeline</span><span>Retention &amp; expansion</span></span>
       </a>
       <!-- RESOURCE_INSERT:Case studies -->
     </div>
-  </details>
+  </section>
 
-  <details class="resource-group" id="playbooks" open>
-    <summary><h2>Playbooks</h2></summary>
+  <section class="resource-group" id="playbooks" data-group="playbooks">
+    <h2>Playbooks <span class="group-count"></span></h2>
     <p class="resource-group-intro">Ordered from a first funnel view to growing accounts and new markets.</p>
     <div class="resource-cards">
-      <a class="resource-card" href="/playbooks/funnel-metrics-cheat-sheet">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="acq trial" href="/playbooks/funnel-metrics-cheat-sheet">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>Cheat sheet: 10 funnel metrics to track first</h3>
         <p>Which metrics to track first, who owns each one, what it's used for, and how long a change takes to show up.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span><span>Trial &amp; activation</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/tracking-plg-funnel-without-data-team">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="acq trial" href="/playbooks/tracking-plg-funnel-without-data-team">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>How to track a PLG funnel by source, from sign-up to revenue</h3>
         <p>A first view from two exports: which sources bring users who activate, where each step's data lives, and when a spreadsheet stops being enough.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span><span>Trial &amp; activation</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/sales-and-marketing-alignment">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="acq sales" href="/playbooks/sales-and-marketing-alignment">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>Sales and marketing alignment starts with how the target is split</h3>
         <p>Why marketing can hit its target while sales teams miss theirs, where to look when sales says the leads are bad, and how to set targets that match quotas.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span><span>Sales &amp; pipeline</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/funnel-optimization-growth-gap">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="acq trial" href="/playbooks/funnel-optimization-growth-gap">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>How to close a growth gap when more traffic isn't enough</h3>
         <p>New ARR behind target with the same budget and team: which levers pay off this quarter, and which only next quarter.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span><span>Trial &amp; activation</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/time-to-value-tracking">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="trial" href="/playbooks/time-to-value-tracking">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>Time to value (TTV) in a SaaS free trial</h3>
         <p>Why users should reach value early in the trial, how it relates to buying, and how to measure it.</p>
+        <span class="card-topics"><span>Trial &amp; activation</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/feature-adoption-rate">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="ret" href="/playbooks/feature-adoption-rate">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>What feature adoption rate tells you about revenue</h3>
         <p>How to calculate it without the usual traps, where it fits from trial to renewal, and which feature requests are worth building.</p>
+        <span class="card-topics"><span>Retention &amp; expansion</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/customer-health-score">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="ret" href="/playbooks/customer-health-score">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>Expansion or churn? Reading the signals behind a customer health score</h3>
         <p>Why the same drop in seats or usage can mean growth, a pause or a departure, and how to tell them apart.</p>
+        <span class="card-topics"><span>Retention &amp; expansion</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/expanding-self-serve-plg-to-new-country">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="acq" href="/playbooks/expanding-self-serve-plg-to-new-country">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>Expanding self-serve PLG to a new country</h3>
         <p>Once the country is chosen: how to shape the channel mix, what to localize first, and how central and local teams read the same numbers.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span></span>
       </a>
-      <a class="resource-card" href="/playbooks/trial-users-who-dont-convert">
-        <span class="tag">Playbook</span>
+      <a class="resource-card" data-type="playbook" data-topics="trial sales" href="/playbooks/trial-users-who-dont-convert">
+        <span class="tag tag-playbook">Playbook</span>
         <h3>How to win back trial users who don't convert</h3>
         <p>Why trial users leave without buying, which ones to win back, and the emails, extensions and exit survey that bring them back.</p>
+        <span class="card-topics"><span>Trial &amp; activation</span><span>Sales &amp; pipeline</span></span>
       </a>
       <!-- RESOURCE_INSERT:Playbooks -->
     </div>
-  </details>
+  </section>
 
-  <details class="resource-group" id="features">
-    <summary><h2>Features</h2></summary>
+  <section class="resource-group" id="features" data-group="features">
+    <h2>Features <span class="group-count"></span></h2>
     <p class="resource-group-intro">What Funnelsight shows, and how it works.</p>
     <div class="resource-cards">
-      <a class="resource-card" href="/features/pipeline-coverage-ratio">
-        <span class="tag">Feature</span>
+      <a class="resource-card" data-type="feature" data-topics="acq sales" href="/features/pipeline-coverage-ratio">
+        <span class="tag tag-feature">Feature</span>
         <h3>Pipeline coverage ratio: how much pipeline marketing needs, by channel</h3>
         <p>A planner to turn a revenue target into pipeline by channel, within your budget, and which attribution model to plan from.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span><span>Sales &amp; pipeline</span></span>
       </a>
-      <a class="resource-card" href="/features/user-level-vs-account-level-analytics">
-        <span class="tag">Feature</span>
+      <a class="resource-card" data-type="feature" data-topics="sales ret" href="/features/user-level-vs-account-level-analytics">
+        <span class="tag tag-feature">Feature</span>
         <h3>Account-level and user-level analytics, in your reports and your CRM</h3>
         <p>Read activity by account and by user on the same data, with thresholds by segment and the role of each person.</p>
+        <span class="card-topics"><span>Sales &amp; pipeline</span><span>Retention &amp; expansion</span></span>
       </a>
       <!-- RESOURCE_INSERT:Features -->
     </div>
-  </details>
+  </section>
 
-  <details class="resource-group" id="glossary">
-    <summary><h2>Glossary</h2></summary>
+  <section class="resource-group" id="glossary" data-group="glossary">
+    <h2>Glossary <span class="group-count"></span></h2>
     <p class="resource-group-intro">The definitions worth agreeing on before reading the numbers.</p>
     <div class="resource-cards">
-      <a class="resource-card" href="/glossary/what-counts-as-activation-in-plg">
-        <span class="tag">Glossary</span>
+      <a class="resource-card" data-type="glossary" data-topics="trial" href="/glossary/what-counts-as-activation-in-plg">
+        <span class="tag tag-glossary">Glossary</span>
         <h3>What is user activation in product-led growth?</h3>
         <p>How to calculate the activation rate, what the benchmarks say, and how to pick an activation metric that predicts trial-to-paid conversion.</p>
+        <span class="card-topics"><span>Trial &amp; activation</span></span>
       </a>
-      <a class="resource-card" href="/glossary/what-is-a-product-qualified-lead-pql">
-        <span class="tag">Glossary</span>
+      <a class="resource-card" data-type="glossary" data-topics="trial sales" href="/glossary/what-is-a-product-qualified-lead-pql">
+        <span class="tag tag-glossary">Glossary</span>
         <h3>What is a product qualified lead (PQL)</h3>
         <p>A plain definition of PQL, how to find your first qualifying signal, and how to measure it with the PQL rate.</p>
+        <span class="card-topics"><span>Trial &amp; activation</span><span>Sales &amp; pipeline</span></span>
       </a>
-      <a class="resource-card" href="/glossary/how-to-calculate-churn-rate-b2b-saas">
-        <span class="tag">Glossary</span>
+      <a class="resource-card" data-type="glossary" data-topics="ret" href="/glossary/how-to-calculate-churn-rate-b2b-saas">
+        <span class="tag tag-glossary">Glossary</span>
         <h3>Churn rate in B2B SaaS</h3>
         <p>The formula in customers and in revenue, a calculator for monthly and annual churn, and what a good rate is.</p>
+        <span class="card-topics"><span>Retention &amp; expansion</span></span>
       </a>
-      <a class="resource-card" href="/glossary/how-to-calculate-net-revenue-retention-b2b-saas">
-        <span class="tag">Glossary</span>
+      <a class="resource-card" data-type="glossary" data-topics="ret" href="/glossary/how-to-calculate-net-revenue-retention-b2b-saas">
+        <span class="tag tag-glossary">Glossary</span>
         <h3>How to calculate net revenue retention (NRR)</h3>
         <p>The formula, a calculator for NRR and GRR, what a good NRR is, and how to read it by source.</p>
+        <span class="card-topics"><span>Retention &amp; expansion</span></span>
       </a>
-      <a class="resource-card" href="/glossary/what-is-ltv-cac-ratio">
-        <span class="tag">Glossary</span>
+      <a class="resource-card" data-type="glossary" data-topics="acq ret" href="/glossary/what-is-ltv-cac-ratio">
+        <span class="tag tag-glossary">Glossary</span>
         <h3>What is the LTV:CAC ratio</h3>
         <p>A calculator for your own numbers, what a good ratio is, and why the months you count change the answer.</p>
+        <span class="card-topics"><span>Acquisition &amp; budget</span><span>Retention &amp; expansion</span></span>
       </a>
       <!-- RESOURCE_INSERT:Glossary -->
     </div>
-  </details>
+  </section>
 </section>
 
 <footer>
@@ -236,5 +283,53 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var tools = document.getElementById('res-tools'); if (!tools) return;
+  tools.hidden = false;
+  var cards = [].slice.call(document.querySelectorAll('.resource-card'));
+  var groups = [].slice.call(document.querySelectorAll('.resource-group'));
+  var q = document.getElementById('res-q'), count = document.getElementById('res-count'), empty = document.getElementById('res-empty');
+  var state = { topic: '', type: '' };
+  var p = new URLSearchParams(location.search);
+  if (p.get('stage')) state.topic = p.get('stage');
+  if (p.get('type')) state.type = p.get('type');
+  function press(sel, attr, val) {
+    tools.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); });
+  }
+  function apply() {
+    var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+    cards.forEach(function (c) {
+      var topics = (c.getAttribute('data-topics') || '').split(' ');
+      var ok = (!state.type || c.getAttribute('data-type') === state.type) &&
+               (!state.topic || topics.indexOf(state.topic) > -1) &&
+               words.every(function (w) { return c.textContent.toLowerCase().indexOf(w) > -1; });
+      c.hidden = !ok; if (ok) shown++;
+    });
+    groups.forEach(function (g) {
+      var n = g.querySelectorAll('.resource-card:not([hidden])').length;
+      g.hidden = n === 0;
+      var span = g.querySelector('.group-count'); if (span) span.textContent = n;
+    });
+    count.textContent = shown + (shown === 1 ? ' resource' : ' resources');
+    empty.hidden = shown > 0;
+    press('[data-topic]', 'data-topic', state.topic);
+    press('[data-type]', 'data-type', state.type);
+    var u = new URLSearchParams();
+    if (state.topic) u.set('stage', state.topic);
+    if (state.type) u.set('type', state.type);
+    history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
+  }
+  tools.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-topic')) state.topic = b.getAttribute('data-topic');
+    if (b.hasAttribute('data-type')) state.type = b.getAttribute('data-type');
+    apply();
+  });
+  q.addEventListener('input', apply);
+  document.getElementById('res-clear').addEventListener('click', function () { state = { topic: '', type: '' }; q.value = ''; apply(); });
+  apply();
+})();
+</script>
 </body>
 </html>
