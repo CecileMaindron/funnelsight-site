@@ -46,7 +46,7 @@
 .resource-card p { font-size: 14.5px; margin: 0; }
 .card-topics { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); }
 .card-topics span::before { content: "\2022"; margin-right: 6px; color: var(--accent); }
-@media (max-width: 640px) { .res-tools { padding: 14px; } .res-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 0 14px 2px; scrollbar-width: none; } .res-chips button { flex: none; } }
+@media (max-width: 640px) { .res-tools { padding: 14px; gap: 12px; } .res-chips, .res-types { gap: 6px; } .res-chips button { font-size: 13.5px; padding: 5px 12px; } .res-types button { font-size: 12.5px; padding: 3px 10px; } }
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@
 
 <section class="resources-list wrap">
   <div class="res-tools" id="res-tools" hidden>
-    <label class="res-search"><span class="visually-hidden">Search resources</span><input type="search" id="res-q" placeholder="Search, e.g. churn, PQL, pipeline" autocomplete="off"></label>
+    <label class="res-search"><span class="visually-hidden">Search resources</span><input type="search" id="res-q" placeholder="Search, e.g. churn" autocomplete="off"></label>
     <div class="res-chips" role="group" aria-label="Filter by funnel stage">
       <button type="button" data-topic="" aria-pressed="true">All stages</button><button type="button" data-topic="acq" aria-pressed="false">Acquisition &amp; budget</button><button type="button" data-topic="trial" aria-pressed="false">Trial &amp; activation</button><button type="button" data-topic="sales" aria-pressed="false">Sales &amp; pipeline</button><button type="button" data-topic="ret" aria-pressed="false">Retention &amp; expansion</button>
     </div>
