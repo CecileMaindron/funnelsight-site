@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account-level and user-level analytics, in your reports and your CRM</title>
-<meta name="description" content="Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.">
+<title>Account-level vs user-level data: spot accounts ready to buy</title>
+<meta name="description" content="Should you score leads by user or by account? What each view shows, what it hides, and what to have in place before account scoring is worth it.">
 <link rel="canonical" href="https://funnelsight.dev/features/user-level-vs-account-level-analytics">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Funnelsight">
-<meta property="og:title" content="Account-level and user-level analytics, in your reports and your CRM">
-<meta property="og:description" content="Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.">
+<meta property="og:title" content="Account-level vs user-level data: spot accounts ready to buy">
+<meta property="og:description" content="Should you score leads by user or by account? What each view shows, what it hides, and what to have in place before account scoring is worth it.">
 <meta property="og:url" content="https://funnelsight.dev/features/user-level-vs-account-level-analytics">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Account-level and user-level analytics, in your reports and your CRM">
-<meta name="twitter:description" content="Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.">
+<meta name="twitter:title" content="Account-level vs user-level data: spot accounts ready to buy">
+<meta name="twitter:description" content="Should you score leads by user or by account? What each view shows, what it hides, and what to have in place before account scoring is worth it.">
 <link rel="stylesheet" href="/styles.css?v=2026-12-02">
 <style>.acct-list thead th{white-space:nowrap}.acct-list tbody th{width:22%;white-space:normal}.acct-list td:nth-of-type(1){width:32%}.acct-list td:nth-of-type(2){width:18%}.acct-risk{color:#9B2F45;background:#FBEDEF}.crm-obj{display:block;font-size:12px;font-weight:400;color:var(--muted)}.crm-card .crm-tabs{margin:0;padding:0 18px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;border-bottom:1px solid #E3E6EC}.crm-tabs span{padding:8px 0;color:var(--muted)}.crm-tabs .crm-tab-on{color:#14161F;font-weight:600;border-bottom:2px solid #372F72}.crm-card .crm-filters{margin:0;padding:10px 18px;display:flex;gap:8px}.crm-select{font-size:13px;border:1px solid #D5D9E1;border-radius:6px;padding:3px 10px}.crm-select::after{content:" \25BE";color:var(--muted)}.crm-feed td,.crm-feed th{vertical-align:top}.crm-date{white-space:nowrap;color:var(--muted)}.crm-feed tbody th{font-weight:400;white-space:normal}.crm-title{display:block;font-size:13px;color:var(--muted)}.crm-status{font-size:13.5px;white-space:nowrap}.crm-type{display:inline-block;font-size:12px;color:var(--muted);border:1px solid #E3E6EC;border-radius:99px;padding:0 8px;margin-left:4px}.crm-card .crm-related{margin:0;padding:8px 18px 10px;font-size:14px;color:var(--muted)}.crm-link{color:#372F72;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.crm-contacts tbody th{font-weight:500;white-space:normal;width:40%}.acct-list .acct-stage{margin-left:0;display:inline-block}.acct-sub{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}@media(max-width:640px){.acct-list thead{display:none}.acct-list,.acct-list tbody,.acct-list tr,.acct-list th,.acct-list td{display:block;width:auto}.acct-list tr{padding:10px 8px;border-top:1px solid #EEF0F4}.acct-list tbody th,.acct-list td{border:0;padding:2px 0}.acct-list tbody th{font-weight:600;white-space:normal;width:auto}.acct-list td:nth-of-type(n){width:auto}.crm-feed thead{display:none}.crm-feed,.crm-feed tbody,.crm-feed tr,.crm-feed td,.crm-feed th{display:block;width:auto}.crm-feed tr{padding:10px 8px;border-top:1px solid #EEF0F4}.crm-card .crm-feed td,.crm-card .crm-feed th{border:0;padding:1px 0;width:auto}.crm-card .crm-feed tbody th .crm-title{display:inline;margin-left:6px}.crm-card .crm-feed .crm-date{font-size:13px}.acct-list td::before{content:attr(data-label) ": ";color:var(--muted);font-size:12px}}</style>
 <script src="/assets/site.js?v=2026-11-16" defer></script>
@@ -22,10 +22,10 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Account-level and user-level analytics, in your reports and your CRM",
-  "description": "Read activity by account and by user on the same data: spot a project spreading across a company, see who drives it, and set thresholds by segment.",
+  "headline": "Account-level vs user-level data: spot accounts ready to buy",
+  "description": "Should you score leads by user or by account? What each view shows, what it hides, and what to have in place before account scoring is worth it.",
   "datePublished": "2026-09-25",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-17",
   "author": {
     "@type": "Organization",
     "name": "Funnelsight",
@@ -94,29 +94,50 @@
 </nav>
 
 <article class="article wrap">
-  <h1>Account-level and user-level analytics, in your reports and your CRM</h1>
-  <p class="article-meta">Updated <time datetime="2026-12-06">December 6, 2026</time></p>
-  <p class="lede-intro">Funnelsight shows activity by account and by user from the same data, in your reports and in your CRM. The account tells you whether something is happening in a company. The user tells you who is behind it.</p>
+  <h1>Account-level vs user-level data: spot accounts ready to buy</h1>
+  <p class="article-meta">Updated <time datetime="2026-12-17">December 17, 2026</time></p>
+  <p class="lede-intro">Lead scoring rates people, because that's what the CRM and marketing automation record. In a B2B trial, the signal often comes from several people at the same company, none of whom stands out alone. Adding activity up by account brings that signal out, but it can hide who drives the project, and it's only as reliable as the matching of people to companies.</p>
 
   <figure class="ui-card acct-card" aria-labelledby="acct-title">
     <div class="ui-card-head"><span class="source-card-title" id="acct-title">Accounts to look at this week</span> <span class="tag-illustrative">Illustrative data</span></div>
     <table class="acct-table acct-list">
-      <caption class="visually-hidden">Three accounts with their size or revenue, their activity, what the activity suggests and the person to contact (illustrative data)</caption>
-      <thead><tr><th scope="col">Account</th><th scope="col">Activity</th><th scope="col">What it suggests</th><th scope="col">Who to contact</th></tr></thead>
+      <caption class="visually-hidden">Three accounts with their size or revenue, their activity, what the activity suggests and the most engaged person (illustrative data)</caption>
+      <thead><tr><th scope="col">Account</th><th scope="col">Activity</th><th scope="col">What it suggests</th><th scope="col">Most engaged person</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Halden Group<span class="acct-sub">1,200 employees, no contract</span></th><td data-label="Activity">4 people from the finance team active this month, 1 trial, 3 visits to the pricing page</td><td data-label="What it suggests"><span class="acct-stage">Project in progress</span></td><td data-label="Who to contact">The finance manager who started the trial</td></tr>
-        <tr><th scope="row">Norland<span class="acct-sub">2,000 employees, no contract</span></th><td data-label="Activity">1 engineering manager, trial started on Monday, 12 sessions since</td><td data-label="What it suggests"><span class="acct-stage">One person's interest</span></td><td data-label="Who to contact">The engineering manager</td></tr>
-        <tr><th scope="row">Brightmoor<span class="acct-sub">Customer, $18k a year, renews in March</span></th><td data-label="Activity">6 of 25 seats active, down from 19 in September</td><td data-label="What it suggests"><span class="acct-stage acct-risk">Churn risk</span></td><td data-label="Who to contact">The team lead who stopped logging in</td></tr>
+        <tr><th scope="row">Halden Group<span class="acct-sub">1,200 employees, no contract</span></th><td data-label="Activity">4 people from the finance team active this month, 1 trial, 3 visits to the pricing page</td><td data-label="What it suggests"><span class="acct-stage">Project in progress</span></td><td data-label="Most engaged person">The finance manager who started the trial</td></tr>
+        <tr><th scope="row">Norland<span class="acct-sub">2,000 employees, no contract</span></th><td data-label="Activity">1 engineering manager, trial started on Monday, 12 sessions since</td><td data-label="What it suggests"><span class="acct-stage">One person's interest</span></td><td data-label="Most engaged person">The engineering manager</td></tr>
+        <tr><th scope="row">Brightmoor<span class="acct-sub">Customer, $18k a year, renews in March</span></th><td data-label="Activity">6 of 25 seats active, down from 19 in September</td><td data-label="What it suggests"><span class="acct-stage acct-risk">Churn risk</span></td><td data-label="Most engaged person">The team lead who stopped logging in</td></tr>
       </tbody>
     </table>
-    <p class="ui-note jt-foot">Each row rolls up product usage, CRM and billing data for one company. Who to contact goes back down to the person.</p>
+    <p class="ui-note jt-foot">Each row rolls up product usage, CRM and billing data for one company. The last column goes back down to the person.</p>
   </figure>
+
+  <h2>Should you score leads by user or by account?</h2>
+  <p>Score both, because they answer different questions. The user score says who is engaged and who to contact. The account score says whether a buying project is taking shape in the company.</p>
+  <p>Scored one by one, several people active in the same trial can all stay under the threshold, each with a few sessions and a visit to the pricing page. <a href="/case-studies/moving-upmarket-enterprise-pipeline">A team that started selling to enterprise</a> found 35 target companies with three or more people trying the product, none of them seen by sales.</p>
+  <p>The account total misses something else: who drives the project. In the CRM, the obvious contact is often the most senior person, such as a CTO who downloaded a white paper, while the IT manager who has used the product all week is the one to reach now.</p>
+
+  <h2>Is a SaaS trial with multiple users a buying signal?</h2>
+  <p>Often, yes. People rarely bring colleagues into a tool they don't plan to use. How strong the signal is depends on what the others do once they're in.</p>
+  <p>Invitations that are never accepted, or colleagues who log in once, mostly show the first person's enthusiasm. Colleagues who keep logging in over several days, while the account makes progress, such as data imported or a first project set up, show the product is being tested on real work. When someone with a new role joins, such as an admin or someone from finance, the team is often checking what buying would take.</p>
+  <p>A count of sign-ups therefore makes a weak threshold. Two people who keep coming back can say more than five who signed up and left.</p>
+  <p>The same reading holds for customers. Several active users usually show the product is more embedded than one heavy user does. It only applies when the product is meant to be used by several people. In a single-seat tool, or one where only an admin logs in, the number of users says nothing.</p>
+
+  <h2>Should lead scoring depend on company size?</h2>
+  <p>Partly. Size belongs in the fit part of the score when your product or your prices only work above or below a certain size. It shouldn't change what activity is worth.</p>
+  <p>A team of five working in a trial is a real project, whether the company has a hundred employees or several thousand. Dividing activity by headcount would hide it in large companies, where a project often starts in one team before anyone else hears about it.</p>
+  <p>What changes with size is the path to a contract. In a small company, the person who starts the trial often signs too. In a large one, they may run the project without holding the budget, so the next step is finding who does, rather than lowering the score.</p>
+
+  <h2>Is account scoring worth it without clean data?</h2>
+  <p>Yes, as long as each company appears once and its users are linked to it. Data quality matters for any score, but at account level the usual problem is matching. When a trial user isn't linked to the company, or the company was created twice in the CRM because its name was entered two ways, the activity scatters. Instead of one company with a team in the trial, you see several small prospects with no owner, and the account owner never hears about it.</p>
+  <p>So the first thing to check is the matching, before the scoring model: what share of trial users is linked to a CRM company, and how many companies exist twice. Standardizing names, domains and parent accounts brings the full picture back. It works even if the CRM only holds the person who started the trial, as long as the product account carries the company.</p>
+  <p>Account-level scoring also brings more signals to sort: several people, their sessions, what the account did, its fit. Keep the few that relate to buying, such as people coming back over several days or a key setup step, and check after a quarter which accounts went on to buy before adding weights.</p>
 
   <h2>How account-level and user-level views work in Funnelsight</h2>
   <p>Funnelsight joins product usage from your analytics tool with your campaigns, the CRM and billing, and matches each person to the company they belong to. Each view then shows up where the team already works.</p>
   <ul>
     <li><strong>In reports:</strong> one row per account, with the people behind it one click away. Filter by segment, team or source.</li>
-    <li><strong>On the CRM contact:</strong> the person's role, including on open opportunities, the campaigns they joined, their trial and what they did in the product.</li>
+    <li><strong>On the CRM contact:</strong> the person's role, including on open opportunities, the campaigns they joined, their trial and their activity in the product, as your analytics tool records it.</li>
     <li><strong>On the CRM account:</strong> a Funnelsight tab next to the usual ones, with the notable actions of everyone in the company by date, their job title and status, filtered by type or motion. The active trials sit in their own list, with start and end dates. Expansion and churn-risk signals are written there every day.</li>
     <li><strong>On partner accounts:</strong> the trials started by the partner's own staff, and the trials from the customers they referred.</li>
   </ul>
@@ -139,23 +160,13 @@
     </table>
   </figure>
 
-  <h2>Account-level vs user-level data</h2>
-  <p>Activity starts to look like a project when it spreads: more people from the same company, a second team, a return to the pricing page. Scored one by one, none of them may reach the threshold for sales. <a href="/case-studies/moving-upmarket-enterprise-pipeline">A team that started selling to enterprise</a> found 35 target companies with three or more people trying the product, none of them seen by sales.</p>
-  <p>The same activity also reads differently from one company to another. An engineering manager who starts a trial in a company of 50 may be the person who buys. In a company of 2,000, they may be testing the product for their own team, with the budget and the buying process somewhere else. The intent can be the same, but the path to a contract changes.</p>
-  <p>User-level data keeps what the account total hides: who is actually engaged. A CTO who downloads a white paper looks like the obvious contact, but the IT manager who has tested the product all week is the one to reach now. With both views on the same data, you don't have to pick one before you know what you're looking for.</p>
-
-  <h2>Set account-level thresholds by segment</h2>
-  <p>Four active users is a strong signal in a company of twenty, and barely visible in a group of 1,200. Counting by team helps: Halden Group stands out because the four people work in finance. Benchmarks give a first threshold. After a few months, compare each account with accounts of the same size and segment in your own data, and with those that went on to buy. In Funnelsight, each segment has its own threshold, set as a share of the company's size or seats.</p>
-  <p>The rule itself can change with the segment:</p>
-  <ul>
-    <li><strong>Named or strategic accounts:</strong> any activity goes to the account owner, with no threshold.</li>
-    <li><strong>Mid-market accounts:</strong> a threshold on the share of active users or teams, set from past accounts of the same size.</li>
-    <li><strong>Very small businesses:</strong> nothing goes to sales except hand-raisers, such as a demo request or a question about pricing.</li>
-  </ul>
-
-  <h2>How Funnelsight matches users to accounts</h2>
   <p>Matching starts with the email domain, then fills the gaps with enrichment and the CRM's parent accounts. What it can't match goes to a list to review, so a company isn't split into fragments or missing people.</p>
-  <p>A grouped signal still needs context. When one department uses the product, the CRM account still covers the whole group. A partner may start a trial to test the product for a client, and an existing customer may sign up its staff for trials to train them. Each looks like new interest, and each calls for a different conversation.</p>
+  <p>Routing rules can differ by segment:</p>
+  <ul>
+    <li><strong>Named or strategic accounts:</strong> any activity goes to the account owner.</li>
+    <li><strong>Other companies:</strong> a minimum number of active people or teams, set from the accounts that went on to buy.</li>
+    <li><strong>Very small businesses:</strong> only hand-raisers, such as a demo request or a question about pricing.</li>
+  </ul>
 
   <div class="article-cta">
     <p>See every account and the people behind it, in your reports and your CRM.</p>
@@ -168,12 +179,8 @@
       <p>Product analytics tools group product events by account to show how a company adopts the product. To decide who sales should call, you also need the CRM and billing: the role of each person, the size and segment of the account, the open opportunity and what the company pays. Without them, a busy account and one ready to buy look the same.</p>
     </details>
     <details>
-      <summary>How do you build an account-level report?</summary>
-      <p>Start by matching every lead and product user to the company they belong to, by email domain first, then through enrichment and the CRM's parent accounts. Then choose what to count for each account, such as the people and teams active this month, the funnel stage reached and product usage, and read it against the company's size.</p>
-    </details>
-    <details>
-      <summary>Can sales see account-level activity in the CRM?</summary>
-      <p>Yes. Funnelsight writes to the CRM every day: on the contact, the campaigns, trial and product activity of each person; on the account, a tab with everyone's notable actions by date, and the active trials with their dates. Reps don't need to open another tool.</p>
+      <summary>What is a product qualified account (PQA)?</summary>
+      <p>A product qualified account is a company whose combined product usage suggests it may be ready to buy, where a PQL looks at one person. It's usually defined by several active people or teams in a trial or a free plan, at a company that fits your target customers.</p>
     </details>
   </div>
   <script type="application/ld+json">
@@ -191,18 +198,10 @@
       },
       {
         "@type": "Question",
-        "name": "How do you build an account-level report?",
+        "name": "What is a product qualified account (PQA)?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Start by matching every lead and product user to the company they belong to, by email domain first, then through enrichment and the CRM's parent accounts. Then choose what to count for each account, such as the people and teams active this month, the funnel stage reached and product usage, and read it against the company's size."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can sales see account-level activity in the CRM?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Funnelsight writes to the CRM every day: on the contact, the campaigns, trial and product activity of each person; on the account, a tab with everyone's notable actions by date, and the active trials with their dates. Reps don't need to open another tool."
+          "text": "A product qualified account is a company whose combined product usage suggests it may be ready to buy, where a PQL looks at one person. It's usually defined by several active people or teams in a trial or a free plan, at a company that fits your target customers."
         }
       }
     ]
