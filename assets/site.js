@@ -1,7 +1,8 @@
 /* Funnelsight site script, shared by every page.
    1. Consent banner and GA4: Google's script loads only after "Accept".
    2. CTA tracking: a cta_click event in GA4, sent only with consent.
-      A same-tab click to another page of the site is sent from that page.
+      A same-tab click to another page of the site is sent from that page,
+      with the page where the click happened in cta_page.
    Structured data (JSON-LD) and page-specific scripts stay in each page. */
 (function () {
   var GA_ID = 'G-NG2EK7DNXQ';
@@ -112,10 +113,12 @@
   /* A click that leaves the page in the same tab used to lose its event:
      the page unloaded before Google sent it, even when navigation waited
      for Google's callback. Such a click is now saved for the length of the
-     visit (sessionStorage, only after consent) and sent from the next page,
-     with the page it came from, so reports still show where the click
-     happened. Clicks that open a new tab, or go to another site, keep the
-     page alive and are sent at once. */
+     visit (sessionStorage, only after consent) and sent from the next page.
+     The page where the click happened travels in cta_page. The event keeps
+     GA4's own page_location and page_referrer: overriding them with the
+     previous page's values detached the event from its session, and GA4
+     reported it as Unassigned. Clicks that open a new tab, or go to another
+     site, keep the page alive and are sent at once. */
   var PENDING_KEY = 'fs_pending_cta';
 
   function sendPending() {
@@ -141,9 +144,7 @@
       'cta_location': locationOf(link),
       'cta_text': textOf(link),
       'cta_destination': internal ? url.pathname : url.href,
-      'page_location': location.href,
-      'page_title': document.title,
-      'page_referrer': document.referrer
+      'cta_page': location.pathname
     };
     var newTab = e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || link.target === '_blank';
     var samePage = internal && url.pathname === location.pathname;
